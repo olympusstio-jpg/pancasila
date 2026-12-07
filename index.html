@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>TIOKUIS - iOS HIJAU PARALLAX</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#065f46;font-family:Inter,system-ui,sans-serif;overflow:hidden;color:#fff}
+button,input,select{font-family:inherit;color:#fff}
+.app{max-width:430px;height:100dvh;margin:0 auto;position:relative;overflow:hidden;background:#065f46;color:#fff}
+/* BACKGROUND iOS HIJAU + PARALLAX */
+.bg{position:absolute;inset:-60px;z-index:0;will-change:transform;transition:transform .8s cubic-bezier(.22,1,.36,1);background:linear-gradient(180deg,#059669 0%,#10b981 28%,#34d399 55%,#a7f3d0 100%)}
+.bg::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 400px at 20% 10%,rgba(255,255,255,.45),transparent 60%),radial-gradient(500px 400px at 85% 35%,rgba(253,230,138,.45),transparent 60%),radial-gradient(600px 400px at 50% 90%,rgba(255,255,255,.35),transparent 60%)}
+.blob{position:absolute;border-radius:50%;filter:blur(36px);will-change:transform}
+.b1{width:300px;height:300px;left:-80px;top:6%;background:radial-gradient(circle,#fff,#a7f3d0);opacity:.85}
+.b2{width:260px;height:260px;right:-70px;top:38%;background:radial-gradient(circle,#fde68a,#f59e0b);opacity:.75}
+.b3{width:240px;height:240px;left:22%;bottom:2%;background:radial-gradient(circle,#065f46,#022c22);opacity:.55}
+.dust{position:absolute;inset:0;overflow:hidden}.dust i{position:absolute;width:4px;height:4px;background:#fff;border-radius:50%;opacity:.7;animation:dustFloat linear infinite}
+.dust i:nth-child(1){left:12%;top:20%;animation-duration:9s}.dust i:nth-child(2){left:78%;top:14%;animation-duration:12s}.dust i:nth-child(3){left:42%;top:34%;animation-duration:10s}.dust i:nth-child(4){left:88%;top:58%;animation-duration:14s}.dust i:nth-child(5){left:18%;top:70%;animation-duration:11s}.dust i:nth-child(6){left:62%;top:84%;animation-duration:13s}
+@keyframes dustFloat{0%{transform:translateY(0);opacity:0}10%{opacity:.7}90%{opacity:.6}100%{transform:translateY(-100px);opacity:0}}
+/* HALAMAN - DISPLAY, ORA NUMPUK */
+.page{position:absolute;inset:0;bottom:100px;overflow-y:auto;padding:18px 18px 20px;z-index:1;display:none}
+.page.active{display:block}
+.page::-webkit-scrollbar{display:none}
+.anim-title{font-family:Georgia,serif;font-size:32px;line-height:1.05;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.15)}
+.anim-title .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:6px;margin-right:.28em}
+.anim-title .w i{display:inline-block;font-style:normal;will-change:transform}
+.topbar{display:flex;align-items:center;gap:11px;padding:4px 2px 16px}
+.logo{width:36px;height:36px;border-radius:11px;background:#fff;color:#065f46;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700;font-size:18px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.topbar b{font-size:13px;display:block;line-height:1.25;color:#fff}.topbar span{font-size:9px;letter-spacing:.18em;color:rgba(255,255,255,.75);font-weight:700}
+.avatar{margin-left:auto;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#fff,#fde68a);color:#065f46;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.hero{background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.08));backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 20px 40px rgba(0,0,0,.18);border-radius:26px;padding:26px 20px 24px;text-align:center}
+.pill{font-size:10px;letter-spacing:.12em;font-weight:800;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4);display:inline-block;color:#fff}
+.hero h1{font-family:Georgia,serif;font-size:54px;line-height:1;letter-spacing:-.02em;margin:18px 0 6px;text-align:center;white-space:nowrap;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.2)}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#fff,#fde68a,#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.subtitle{font-family:Georgia,serif;letter-spacing:.34em;color:#fef9c3;font-weight:700;font-size:15px;margin-bottom:20px;text-align:center}
+.hero-btns{display:flex;gap:8px}
+.hero-btns button,.btn-white{flex:1;padding:13px;border:none;border-radius:14px;background:#fff;color:#065f46;font-weight:800;font-size:13.5px;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,.18)}
+button:active{transform:scale(.97)}
+.ghost{flex:1;padding:13px;border-radius:14px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;font-weight:600;font-size:13.5px;cursor:pointer;backdrop-filter:blur(12px)}
+.btn-white{width:100%}.btn-wa{width:100%;padding:13px;border:none;border-radius:14px;background:#fff;color:#065f46;font-weight:800;margin:10px 0;cursor:pointer}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:20px 4px 10px}.section-title b{font-family:Georgia,serif;font-size:17px;color:#fff}
+.cards-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}.cards-row::-webkit-scrollbar{display:none}
+.mini-card{min-width:152px;padding:16px;border-radius:20px;cursor:pointer;color:#fff;box-shadow:0 12px 24px rgba(0,0,0,.15)}
+.mini-card span{font-size:10px;letter-spacing:.12em;font-weight:700;opacity:.9}.mini-card b{display:block;font-size:14px;line-height:1.35;margin:8px 0 4px}.mini-card small{font-size:11px;opacity:.85}
+.c1{background:linear-gradient(135deg,#dc2626,#f59e0b)}.c2{background:linear-gradient(135deg,#065f46,#10b981)}.c3{background:linear-gradient(135deg,#1e3a8a,#3b82f6)}
+.progress-mini{height:5px;background:rgba(255,255,255,.35);border-radius:99px;margin-top:10px;overflow:hidden}.progress-mini i{display:block;height:100%;background:#fff;border-radius:99px}
+.recent{display:flex;flex-direction:column;gap:8px}.recent-item{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.16);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.35);padding:12px;border-radius:18px;cursor:pointer}
+.recent-item b{font-size:13.5px;display:block;color:#fff}.recent-item span{font-size:11.5px;color:rgba(255,255,255,.75)}.recent-item .time{margin-left:auto;font-size:11px;color:rgba(255,255,255,.75);white-space:nowrap}
+.thumb{width:48px;height:48px;min-width:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-weight:700}.t1{background:#fecaca;color:#7f1d1d}.t2{background:#bfdbfe;color:#1e3a8a}.t3{background:#fde68a;color:#78350f}
+.page-head{padding:6px 4px 12px}.page-head p{font-size:12.5px;color:rgba(255,255,255,.75);margin-top:6px;line-height:1.6}
+.search-box{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.18);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.4);border-radius:14px;padding:12px 14px;margin-bottom:12px}.search-box input{flex:1;background:none;border:none;outline:none;color:#fff;font-size:14px}.search-box input::placeholder{color:rgba(255,255,255,.6)}.search-label{font-size:11px;font-weight:800;letter-spacing:.08em;color:rgba(255,255,255,.75)}
+.materi-card{background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.08));backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.4);padding:16px;border-radius:20px;margin-bottom:10px;cursor:pointer}
+.materi-card b{font-size:14px;display:block;line-height:1.4;color:#fff}.materi-card p{font-size:12.5px;color:rgba(255,255,255,.75);line-height:1.6;margin-top:4px}.materi-card span{font-size:10px;letter-spacing:.10em;font-weight:800;color:#fef9c3}
+.kuis-card{background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.08));backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.4);padding:20px;border-radius:22px;text-align:left}.kuis-card h3{font-family:Georgia,serif;font-size:22px;margin:10px 0;color:#fff}
+label{font-size:11px;letter-spacing:.08em;font-weight:800;display:block;margin-top:12px;text-align:left;color:rgba(255,255,255,.85)}
+input,select{width:100%;padding:12px 14px;border-radius:13px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.22);color:#fff;margin:6px 0;outline:none;font-size:14px}
+input::placeholder{color:rgba(255,255,255,.6)}
+.small{font-size:12.5px;color:rgba(255,255,255,.75);line-height:1.65}
+.pilih{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.pilih button{padding:12px;border-radius:13px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-weight:800;cursor:pointer}.pilih button.active{background:#fff;color:#065f46}
+.kuis-play{background:rgba(0,0,0,.22);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:16px}
+.play-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#fff}
+.progress{height:6px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:#fff;width:0%;transition:width .4s ease}
+.opt{padding:13px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);margin:8px 0;cursor:pointer;display:flex;gap:10px;font-size:14px;line-height:1.55;color:#fff}
+.opt b{width:28px;height:28px;min-width:28px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:12px}
+.opt.correct{background:rgba(22,163,74,.55)!important}.opt.wrong{background:rgba(220,38,38,.55)!important}.opt.selected{border-color:#fff!important}
+.opt.locked{pointer-events:none;opacity:.95}.opt.locked:not(.correct):not(.wrong){opacity:.55}
+.row-btn{display:flex;gap:8px;margin-top:12px}.navGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0}.navGrid button{aspect-ratio:1;border-radius:11px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-weight:700;cursor:pointer}.navGrid button.done{background:rgba(22,163,74,.5)}.navGrid button.current{border:2px solid #fff;background:#fff;color:#065f46}
+.save-card{background:rgba(255,255,255,.14);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.35);padding:16px;border-radius:18px;margin-bottom:10px;cursor:pointer}
+.save-card b{font-size:14px;display:flex;gap:8px;align-items:center;color:#fff}.save-card b::before{content:"";width:7px;height:7px;border-radius:50%;background:#fde68a;flex-shrink:0}
+.save-card p{font-size:12.5px;color:rgba(255,255,255,.75);line-height:1.6;margin:6px 0}.save-card span{font-size:11px;color:#fef9c3;font-weight:800}
+.profil-head{text-align:center;padding:20px 0}.big-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#fff,#fde68a);color:#065f46;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;margin:0 auto 12px;box-shadow:0 12px 24px rgba(0,0,0,.15)}.profil-head h2{font-family:Georgia,serif;font-size:24px;color:#fff}.profil-head p{font-size:13px;color:rgba(255,255,255,.75);margin:4px 0 10px}
+.profil-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}.profil-stats div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:12px 6px;text-align:center}.profil-stats b{display:block;font-size:16px;color:#fff}.profil-stats span{font-size:11px;color:rgba(255,255,255,.75)}
+.profil-card{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:16px;border-radius:18px;margin-bottom:12px;text-align:left}.profil-card b{font-size:14px;color:#fff}.profil-card p{font-size:12.5px;color:rgba(255,255,255,.75);line-height:1.65;margin-top:6px}
+.sheet{position:absolute;left:0;right:0;bottom:0;top:10%;background:linear-gradient(180deg,rgba(6,95,70,.92),rgba(2,44,34,.96));backdrop-filter:blur(30px) saturate(160%);-webkit-backdrop-filter:blur(30px) saturate(160%);border:1px solid rgba(255,255,255,.35);border-top-left-radius:26px;border-top-right-radius:26px;padding:22px 20px 30px;overflow-y:auto;z-index:40;box-shadow:0 -20px 60px rgba(0,0,0,.35)}
+.sheet.hidden{transform:translateY(105%)}.sheet-handle{width:40px;height:5px;background:rgba(255,255,255,.35);border-radius:99px;margin:0 auto 14px}.sheet-close{position:absolute;right:16px;top:16px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;cursor:pointer}.sheet h3{font-family:Georgia,serif;font-size:22px;line-height:1.3;padding-right:36px;color:#fff}
+.glass-block{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(16px);border-radius:16px;padding:14px 15px;margin-bottom:10px}
+.glass-block h4{color:#fef9c3;margin:0 0 6px;font-size:13px}.glass-block p,.glass-block li{font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.9)}.glass-block ul{padding-left:16px}
+.hidden{display:none!important}
+/* NAVBAR V2 - CAIR TAPI BERSIH, ORA ANA FILTER GOO */
+.glass-nav{position:absolute;left:12px;right:12px;bottom:14px;height:78px;background:rgba(2,44,34,.82);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 20px 40px rgba(0,0,0,.35);border-radius:999px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;align-items:center;padding:6px;z-index:30}
+.lens{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);background:linear-gradient(135deg,rgba(255,255,255,.38),rgba(255,255,255,.10) 45%,rgba(255,255,255,.22));border:1px solid rgba(255,255,255,.6);border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -12px 20px rgba(255,255,255,.15),0 10px 24px rgba(0,0,0,.35);z-index:0;pointer-events:none;will-change:transform}
+.lens::before{content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);width:58%;height:38%;background:radial-gradient(ellipse at center,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);border-radius:50%;filter:blur(2px)}
+.lens::after{content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff}
+.nav-cell{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:transparent;border:none;color:rgba(255,255,255,.6);font-size:10px;font-weight:600;cursor:pointer;height:64px;border-radius:999px;will-change:transform}
+.nav-cell .ico{height:24px;display:flex;align-items:center;justify-content:center;will-change:transform}
+.nav-cell.active{color:#fff}
+.nav-center-wrap{display:flex;align-items:center;justify-content:center;height:100%;position:relative;z-index:1}
+.nav-center{width:52px;height:52px;border-radius:50%;background:#dc2626;border:2px solid rgba(255,255,255,.95);color:#fff;font-size:24px;cursor:pointer;box-shadow:0 8px 22px rgba(220,38,38,.50),inset 0 1px 0 rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center}
+.view{transition:opacity .3s ease}
+.view.hidden-view{opacity:0;pointer-events:none;position:absolute;inset:0;padding:18px 18px 20px;visibility:hidden}
+.view.show-view{opacity:1;visibility:visible}
+.skel-line{height:14px;border-radius:99px;background:linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,.28),rgba(255,255,255,.12));background-size:200% 100%;animation:shimmer 1.2s linear infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.skel-opt{height:48px;border-radius:14px;background:linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,.24),rgba(255,255,255,.10));background-size:200% 100%;animation:shimmer 1.2s linear infinite;margin:8px 0}
+.debug{font-size:11px;color:#fef9c3;background:rgba(0,0,0,.3);border:1px solid rgba(253,230,138,.35);padding:8px 10px;border-radius:10px;margin-top:10px;line-height:1.6}
+</style></head><body>
+<div class="app"><div class="bg" id="bgLayer"><div class="blob b1" data-depth="18"></div><div class="blob b2" data-depth="28"></div><div class="blob b3" data-depth="12"></div><div class="dust"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+
+<div class="page active" id="page-beranda">
+<div class="topbar"><div class="logo">T</div><div><b>TIOKUIS</b><span>MARAIPINTER • XI</span></div><div class="avatar">TQ</div></div>
+<div class="hero gs-item"><span class="pill">PANCASILA • PSAS 2026</span><h1><em>Pancasila</em></h1><p class="subtitle">MARAIPINTER</p><div class="hero-btns"><button onclick="goPage('materi')">Belajar Materi</button><button class="ghost" onclick="goPage('kuis')">Kuis 50 Soal</button></div></div>
+<div class="section-title gs-item"><b>Lanjut Belajar</b></div>
+<div class="cards-row"><div class="mini-card c1 gs-item" onclick="openMateri(1)"><span>BAB 01</span><b>Pancasila Sebagai Ideologi</b><small>20 Soal</small><div class="progress-mini"><i style="width:80%"></i></div></div><div class="mini-card c2 gs-item" onclick="openMateri(2)"><span>BAB 02</span><b>UUD NRI 1945 dan Demokrasi</b><small>20 Soal</small><div class="progress-mini"><i style="width:45%"></i></div></div><div class="mini-card c3 gs-item" onclick="goPage('kuis')"><span>ANALISIS</span><b>Kasus dan HOTS</b><small>10 Soal</small><div class="progress-mini"><i style="width:60%"></i></div></div></div>
+<div class="section-title gs-item"><b>Terakhir Dibuka</b></div>
+<div class="recent"><div class="recent-item gs-item" onclick="openMateri(1)"><div class="thumb t1">01</div><div><b>Piagam Jakarta ke Pancasila</b><span>Kenapa Sila 1 Berubah?</span></div><b class="time">5 mnt</b></div><div class="recent-item gs-item" onclick="openMateri(2)"><div class="thumb t2">02</div><div><b>Periodisasi Konstitusi</b><span>RIS, UUDS, Dekrit 1959</span></div><b class="time">7 mnt</b></div><div class="recent-item gs-item" onclick="goPage('kuis')"><div class="thumb t3">03</div><div><b>Kuis 50 Soal</b><span>PSAS MKKS Brebes</span></div><b class="time">10 mnt</b></div></div>
+</div>
+
+<div class="page" id="page-materi"><div class="page-head"><h2 class="anim-title" data-split>Materi</h2><p class="gs-item">Kelas XI</p></div><div class="search-box gs-item"><span class="search-label">CARI</span><input id="cariMateri" placeholder="RIS, amandemen" oninput="cariMateri()"></div><div id="listMateri"></div></div>
+
+<div class="page" id="page-kuis">
+<div id="kuisSetup" class="view show-view">
+<div class="page-head"><h2 class="anim-title" data-split>Kuis</h2></div>
+<div class="kuis-card gs-item"><span class="pill">ACAK • HOTS</span><h3>Kuis Pancasila</h3><label>Nama</label><input id="namaAwal" placeholder="tiokuis"><label>Kelas</label><select id="kelasAwal"><option>XI-1</option><option>XI-2</option><option>XI-3</option><option>XI-4</option><option>XI-5</option></select><label>JUMLAH SOAL</label><div class="pilih"><button class="active" onclick="pilihJumlah(10,this)">10</button><button onclick="pilihJumlah(20,this)">20</button><button onclick="pilihJumlah(30,this)">30</button><button onclick="pilihJumlah(50,this)">50</button></div><p class="small" id="infoJumlah"><b>10 soal</b> • Dari 50 soal • Nilai maks 1000</p><button class="btn-white" onclick="mulaiKuis()">Mulai</button></div>
+</div>
+<div id="kuisPlay" class="view hidden-view">
+<button class="ghost" style="flex:none;padding:10px 14px;margin-bottom:12px" onclick="batalKuis()">← Batal</button>
+<div class="kuis-play"><div class="play-top"><span id="namaMain">Pancasila</span><b>Skor <span id="score">0</span></b></div><div class="progress"><i id="prog"></i></div><p class="small" id="qCount"></p><div id="babLabel"></div><h3 id="qText"></h3><div id="opts"></div><div id="explainBox" class="hidden"></div><p id="feedback"></p><div id="debugBox" class="debug hidden"></div><div class="row-btn"><button class="ghost" onclick="soalSebelumnya()">Prev</button><button class="ghost" id="btnRagu" onclick="tandaiRagu()">Ragu</button><button class="btn-white" id="btnLanjut" onclick="lanjutSoal()">Lanjut</button></div><button class="ghost" style="width:100%;margin-top:8px" onclick="bukaNav()">Lihat Semua Soal</button><div id="navBox" class="hidden"><div class="navGrid" id="navGrid"></div><button class="btn-white" style="width:100%;margin-top:10px" onclick="selesaikan()">Selesaikan</button></div></div>
+</div>
+<div id="kuisLoading" class="view hidden-view"><div class="kuis-play"><div class="skel-line" style="width:45%"></div><div class="skel-line" style="width:85%;height:22px;margin-top:14px"></div><div class="skel-line" style="width:70%;margin-top:8px"></div><div class="skel-opt"></div><div class="skel-opt"></div><div class="skel-opt"></div><div class="skel-opt"></div><p class="small" style="text-align:center;margin-top:10px">Memuat soal...</p></div></div>
+<div id="result" class="view hidden-view kuis-card" style="text-align:center"><p class="small">HASIL KUIS</p><h3>Selesai</h3><p id="hasilNama"></p><p id="hasilSkor" style="font-size:22px;font-weight:800"></p><p class="small" id="hasilPesan"></p><p class="small" id="hasilDetail"></p><p class="small" id="hasilPerBab" style="color:#fff;font-weight:700"></p><button class="btn-wa" onclick="kirimWA()">Kirim Nilai ke WhatsApp</button><div class="row-btn"><button class="ghost" onclick="filterReview('all')">Semua</button><button class="ghost" onclick="filterReview('wrong')">Salah</button><button class="ghost" onclick="filterReview('ragu')">Ragu</button></div><button class="ghost" style="width:100%;margin-top:8px" onclick="location.reload()">Kuis Lagi</button><div id="review" style="text-align:left;margin-top:14px"></div></div>
+</div>
+
+<div class="page" id="page-simpan"><div class="page-head"><h2 class="anim-title" data-split>Simpanan</h2><p class="gs-item">Catatan</p></div><div class="save-card gs-item" onclick="openMateri(1)"><b>Rumus Cepat Periodisasi</b><p>UUD 1945 ke RIS ke UUDS 1950 ke Dekrit 1959 ke Amandemen 4x</p><span>BAB 02</span></div><div class="save-card gs-item" onclick="openMateri(2)"><b>Jebakan PSAS</b><p>RIS = Serikat. UUDS 1950 = Kesatuan + Parlementer. UUD 1945 = Kesatuan + Presidensial.</p><span>BAB 02</span></div><div class="save-card gs-item" onclick="openMateri(1)"><b>Sila 1 ke Sila 5</b><p>Sila 1 menjiwai semua. Sila 5 adalah tujuan. Tidak bisa dipisahkan.</p><span>BAB 01</span></div></div>
+
+<div class="page" id="page-profil"><div class="profil-head gs-item"><div class="big-avatar">TQ</div><h2 class="anim-title" data-split>tiokuis</h2><p>XI • Maraipinter</p><span class="pill">PSAS 2026</span></div><div class="profil-stats gs-item"><div><b>2 Bab</b><span>Materi</span></div><div><b>50 Soal</b><span>Bank Soal</span></div><div><b>1000</b><span>Skor Maks</span></div></div><div class="profil-card gs-item"><b>PPKn • Kelas XI</b><p>Pancasila dan UUD NRI 1945.</p></div><button class="btn-white gs-item" onclick="goPage('kuis')">Mulai Kuis</button></div>
+
+<div id="sheet" class="sheet hidden"><div class="sheet-handle"></div><button class="sheet-close" onclick="tutupSheet()">X</button><div id="sheetContent"></div></div>
+
+<div class="glass-nav" id="glassNav">
+<div class="lens" id="lens"></div>
+<button class="nav-cell active" data-page="beranda" onclick="goPage('beranda')"><span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></span><span>Home</span></button>
+<button class="nav-cell" data-page="materi" onclick="goPage('materi')"><span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><span>Materi</span></button>
+<div class="nav-center-wrap"><button class="nav-center" onclick="goPage('kuis')">+</button></div>
+<button class="nav-cell" data-page="simpan" onclick="goPage('simpan')"><span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7.5-4.6-10-9.5C.5 8 2.5 4.5 6 4.5c2.2 0 4 1.2 6 3.2 2-2 3.8-3.2 6-3.2 3.5 0 5.5 3.5 4 7-2.5 4.9-10 9.5-10 9.5z"/></svg></span><span>Simpan</span></button>
+<button class="nav-cell" data-page="profil" onclick="goPage('profil')"><span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></span><span>Profil</span></button>
+</div>
+</div>
+<script>
+function haptic(ms){try{if(navigator.vibrate) navigator.vibrate(ms||10)}catch(e){}}
+document.addEventListener('click',function(e){if(e.target.closest('button')||e.target.closest('.mini-card')||e.target.closest('.recent-item')||e.target.closest('.materi-card')||e.target.closest('.save-card')||e.target.closest('.opt')) haptic(10);});
+function splitTitles(){document.querySelectorAll('[data-split]').forEach(function(el){if(el.dataset.done) return; el.dataset.done='1'; var words=el.textContent.trim().split(/\s+/); el.innerHTML=words.map(function(w){return '<span class="w"><i>'+w+'</i></span>'}).join('');});}
+splitTitles();
+// GSAP - JUDUL PER-KATA + ELEMEN SATU-SATU, ORA NGANGGO OPACITY NANG PAGE
+function playPageAnim(pageEl){
+  if(!window.gsap) return;
+  gsap.killTweensOf(pageEl.querySelectorAll('[data-split] .w i, .gs-item, .materi-card'));
+  var titleWords=pageEl.querySelectorAll('[data-split] .w i');
+  var items=pageEl.querySelectorAll('.gs-item, .materi-card, .save-card, .recent-item, .mini-card');
+  gsap.set(titleWords,{yPercent:110,opacity:0});
+  gsap.set(items,{y:22,opacity:0});
+  gsap.to(titleWords,{yPercent:0,opacity:1,duration:.75,stagger:.09,ease:'power4.out',overwrite:true});
+  gsap.to(items,{y:0,opacity:1,duration:.65,stagger:.07,delay:.12,ease:'power3.out',overwrite:true,clearProps:'transform'});
+}
+playPageAnim(document.getElementById('page-beranda'));
+// PARALLAX BLOB - GSAP + SCROLL + GOYANG HP
+gsap.to('.b1',{x:26,y:30,scale:1.12,duration:6,yoyo:true,repeat:-1,ease:'sine.inOut'});
+gsap.to('.b2',{x:-28,y:-18,scale:.92,duration:7,yoyo:true,repeat:-1,ease:'sine.inOut'});
+gsap.to('.b3',{x:20,y:-22,scale:1.08,duration:8,yoyo:true,repeat:-1,ease:'sine.inOut'});
+document.querySelectorAll('.page').forEach(function(p){
+  p.addEventListener('scroll',function(){
+    var y=p.scrollTop;
+    document.getElementById('bgLayer').style.transform='translateY('+(-y*0.12)+'px) scale(1.06)';
+    gsap.to('.blob',{y:function(i){return -y*0.05*(i+1)},duration:.6,ease:'power2.out',overwrite:'auto'});
+  });
+});
+if(window.DeviceOrientationEvent){window.addEventListener('deviceorientation',function(e){if(e.gamma===null)return;var x=Math.max(-12,Math.min(12,e.gamma||0));var y=Math.max(-12,Math.min(12,e.beta||0));document.getElementById('bgLayer').style.transform='translate('+(x*1.4)+'px,'+(y*1.4)+'px) scale(1.06)';});}
+const MATERI=[{id:1,bab:"BAB 01",judul:"Pancasila Sebagai Ideologi dan Identitas Nasional",desc:"Rumusan • Keterkaitan Sila • Globalisasi",isi:`<div class="glass-block"><h4>1. Makna Rumusan</h4><p>Pancasila di Pembukaan UUD NRI 1945 alinea ke-4. Sila 1 berubah dari Piagam Jakarta menjadi "Ketuhanan Yang Maha Esa" untuk mengakomodasi keberagaman agama.</p></div><div class="glass-block"><h4>2. Lima Sila</h4><ul><li><b>Sila 1:</b> Ketuhanan Yang Maha Esa</li><li><b>Sila 2:</b> Kemanusiaan yang Adil dan Beradab</li><li><b>Sila 3:</b> Persatuan Indonesia</li><li><b>Sila 4:</b> Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan / Perwakilan</li><li><b>Sila 5:</b> Keadilan Sosial bagi Seluruh Rakyat Indonesia</li></ul></div><div class="glass-block"><h4>3. Keterkaitan</h4><p>Sila 1 menjiwai semua. Sila 5 adalah tujuan. Beragama harus menghormati kemanusiaan. Keadilan dalam bingkai persatuan.</p></div><div class="glass-block"><h4>4. Global</h4><p><b>Tantangan:</b> Individualisme, hedonisme, lunturnya gotong royong, hoaks. <b>Peluang:</b> Filter budaya asing dan panduan interaksi bermartabat.</p></div>`},{id:2,bab:"BAB 02",judul:"UUD NRI 1945 — Konstitusi dan Demokrasi",desc:"Fungsi UUD • Periodisasi • Hak dan Kewajiban",isi:`<div class="glass-block"><h4>1. Fungsi</h4><ul><li><b>Hukum Dasar:</b> Sumber hukum tertinggi.</li><li><b>Pelindung HAM:</b> Menjamin hak warga negara.</li><li><b>Alat Kontrol:</b> Kontrol penyelenggara negara.</li></ul></div><div class="glass-block"><h4>2. Periodisasi</h4><p><b>UUD 1945 (1945-1949) ke RIS (1949-1950) ke UUDS 1950 (1950-1959) ke Dekrit 5 Juli 1959 ke UUD 1945 + Amandemen 4x (1999-2002)</b></p></div><div class="glass-block"><h4>3. Bedanya</h4><ul><li><b>RIS:</b> Serikat / federal, paling singkat.</li><li><b>UUDS 1950:</b> Kesatuan + Parlementer, kabinet sering jatuh.</li><li><b>Dekrit 1959:</b> Bubarkan Konstituante, kembali ke UUD 1945.</li><li><b>Amandemen:</b> Batasi presiden, perkuat HAM, lahir MK, DPD, KY.</li></ul></div><div class="glass-block"><h4>4. Hak dan Kewajiban</h4><p><b>Hak:</b> Pendidikan (Pasal 31), beragama (Pasal 28E, 29). <b>Kewajiban:</b> Pajak (Pasal 23A), bela negara. UU bertentangan dengan UUD, judicial review ke MK.</p></div>`},{id:3,bab:"ANALISIS",judul:"Analisis Kasus dan HOTS",desc:"Bullying • Hoaks • Perda • Pajak",isi:`<div class="glass-block"><h4>1. Cara Jawab Kasus</h4><p>1) Kata kunci. 2) Cocokkan ke Sila / Pasal. 3) Solusi: Pembinaan + Penegakan Hukum + Pendampingan Korban.</p></div><div class="glass-block"><h4>2. Contoh</h4><ul><li><b>Bullying:</b> Pelanggaran HAM — hidup, rasa aman, kehormatan.</li><li><b>Perda larang ibadah:</b> Bertentangan Pasal 28E dan 29.</li><li><b>Tolak pajak:</b> Kewajiban Pasal 23A.</li><li><b>Siswa miskin tidak sekolah:</b> Sila 5 + Pasal 31.</li></ul></div>`}];
+const BANK=[
+{id:1,bab:1,q:"Rumusan Pancasila dalam Pembukaan UUD NRI 1945 alinea ke-4 berbeda dengan Piagam Jakarta. Makna perubahan sila pertama adalah...",o:["Negara ingin menghapus peran agama","Negara mengakomodasi keberagaman agama dan menjamin kebebasan beragama","Negara hanya mengakui satu agama","Negara memisahkan agama total","Negara mengubah dasar negara"],k:1,p:"Perubahan sila 1 untuk mengakomodasi keberagaman agama."},
+{id:2,bab:1,q:"Pancasila hanya sebagai dasar negara, bukan ideologi. Pendapat itu keliru karena...",o:["Hanya tercantum dalam Pembukaan","Pancasila memuat cita-cita, nilai, dan pandangan hidup bangsa","Hanya berlaku bagi pemerintah","Ideologi harus dari luar negeri","Tidak punya sistem nilai"],k:1,p:"Sebagai ideologi = cita-cita, nilai, pandangan hidup."},
+{id:3,bab:1,q:"Nilai Ketuhanan Yang Maha Esa bermakna...",o:["Wajib memeluk agama yang sama","Memaksakan satu tafsir","Bebas memeluk agama dan beribadah sesuai keyakinan, negara menjaminnya","Agama hanya urusan pribadi","Negara tidak boleh mengatur agama"],k:2,p:"Sila 1 = kebebasan beragama + negara menjamin."},
+{id:4,bab:1,q:"Demokrasi di Indonesia harus meniru demokrasi liberal Barat. Pernyataan itu bertentangan karena demokrasi Pancasila...",o:["Menolak musyawarah","Berlandaskan hikmat kebijaksanaan dalam permusyawaratan / perwakilan","Mengutamakan kebebasan tanpa batas","Menolak pemilu","Hanya untuk pemimpin"],k:1,p:"Demokrasi Pancasila = musyawarah untuk mufakat."},
+{id:5,bab:1,q:"Perusahaan buang limbah ke sungai sehingga warga kekurangan air bersih. Melanggar sila...",o:["Sila 1 dan 2","Sila 2 dan 5","Sila 3 dan 4","Sila 1 dan 4","Sila 4 dan 5"],k:1,p:"Lingkungan = kemanusiaan (2) + keadilan (5)."},
+{id:6,bab:1,q:"Keterkaitan antar sila bersifat hierarkis. Artinya...",o:["Sila 1 lebih penting, lain boleh diabaikan","Setiap sila berdiri sendiri","Tidak dapat dipisahkan, sila 1 menjiwai lainnya, sila 5 adalah tujuan","Sila 5 dasar bagi sila 1","Hanya sila 3 mengikat"],k:2,p:"Sila 1 menjiwai semua, Sila 5 tujuan."},
+{id:7,bab:1,q:"Kepala daerah buat kebijakan untungkan kelompoknya dan rugikan minoritas. Bertentangan dengan sila...",o:["Sila 1","Sila 2, 3, dan 5","Sila 4 saja","Sila 1 dan 2 saja","Tidak bertentangan"],k:1,p:"Melanggar kemanusiaan, persatuan, keadilan."},
+{id:8,bab:1,q:"Makna Kemanusiaan yang Adil dan Beradab di era global...",o:["Menutup diri","Menjunjung HAM, martabat manusia, tolak diskriminasi","Hanya hubungan dengan negara seagama","Ikuti semua budaya asing","Boleh eksploitasi"],k:1,p:"Sila 2 = HAM, anti-diskriminasi."},
+{id:9,bab:1,q:"Pancasila sebagai identitas nasional berfungsi untuk...",o:["Membedakan Indonesia dari bangsa lain, ciri khas kepribadian bangsa","Menyeragamkan budaya daerah","Menghapus identitas daerah","Mengganti lambang negara","Membatasi ekspresi"],k:0,p:"Identitas = ciri khas yang membedakan."},
+{id:10,bab:1,q:"Jika sila 2 diabaikan, dampaknya...",o:["Negara lebih kuat militer","Pelanggaran HAM, diskriminasi","Persatuan makin kuat","Keadilan otomatis terwujud","Musyawarah lebih efektif"],k:1,p:"Tanpa sila 2 = pelanggaran HAM."},
+{id:11,bab:1,q:"Sila Persatuan menjiwai Keadilan Sosial. Artinya keadilan harus diwujudkan...",o:["Hanya untuk satu suku","Dalam bingkai persatuan, untuk seluruh rakyat","Dengan mengorbankan persatuan","Hanya untuk kaya","Mengutamakan daerah masing-masing"],k:1,p:"Keadilan dalam bingkai persatuan."},
+{id:12,bab:1,q:"Musyawarah OSIS, suara mayoritas menang tapi minoritas diabaikan. Belum sesuai sila 4 karena...",o:["Harus suara bulat","Demokrasi Pancasila mengutamakan musyawarah untuk mufakat, hargai minoritas","Voting dilarang","Minoritas harus selalu menang","OSIS tidak perlu musyawarah"],k:1,p:"Sila 4 = musyawarah untuk mufakat."},
+{id:13,bab:1,q:"Keterkaitan sila 1 dan 2 terlihat ketika...",o:["Beribadah tapi merendahkan agama lain","Menjalankan agama dengan menghormati kemanusiaan, tanpa kekerasan","Tidak beragama tapi berbuat baik","Mengutamakan ritual","Memaksakan agama"],k:1,p:"Beragama harus menghormati kemanusiaan."},
+{id:14,bab:1,q:"Tantangan Pancasila di era global yang paling nyata...",o:["Individualisme, hedonisme, lunturnya gotong royong","Jumlah penduduk naik","Kemajuan teknologi","Perdagangan internasional","Pertukaran pelajar"],k:0,p:"Tantangan = individualisme, hedonisme."},
+{id:15,bab:1,q:"Peluang Pancasila di era global...",o:["Filter budaya asing + panduan interaksi terbuka dan bermartabat","Diganti ideologi global","Tolak semua budaya asing","Hanya berlaku di dalam negeri","Tidak relevan"],k:0,p:"Filter + panduan bermartabat."},
+{id:16,bab:1,q:"Pelajar sebarkan hoaks provokasi antar agama. Melanggar sila...",o:["Sila 1, 2, dan 3","Sila 4 saja","Sila 5 saja","Sila 1 saja","Tidak melanggar, kebebasan berpendapat"],k:0,p:"Hoaks antar agama = 1,2,3."},
+{id:17,bab:1,q:"Makna sila ke-5 Keadilan Sosial...",o:["Semua harta harus sama persis","Negara wajib wujudkan keadilan ekonomi, hukum, pendidikan, sosial untuk seluruh rakyat","Hanya untuk pemerintah","Hanya hukum","Negara tidak perlu campur tangan ekonomi"],k:1,p:"Sila 5 = keadilan semua bidang."},
+{id:18,bab:1,q:"Contoh sila ke-3 dalam kehidupan sehari-hari...",o:["Banggakan daerah dengan merendahkan daerah lain","Rela berkorban, bangga produk dalam negeri, jaga persatuan","Hanya bergaul sesuku","Utamakan pribadi","Tolak budaya daerah lain"],k:1,p:"Sila 3 = rela berkorban, jaga persatuan."},
+{id:19,bab:1,q:"Pancasila dikatakan sistem filsafat karena...",o:["Sila saling bertentangan","Satu kesatuan utuh, saling berkaitan, tidak dapat dipisahkan","Hanya berisi aturan hukum","Berasal dari satu tokoh","Tidak punya nilai universal"],k:1,p:"Sistem filsafat = satu kesatuan utuh."},
+{id:20,bab:1,q:"Warga taat bayar pajak tapi tidak peduli lingkungan. Belum sepenuhnya amalkan Pancasila karena...",o:["Bayar pajak sudah cukup","Pengamalan harus menyeluruh: Tuhan, sesama, persatuan, demokrasi, keadilan","Lingkungan bukan bagian Pancasila","Sosial tidak diatur","Pajak lebih penting"],k:1,p:"Pengamalan harus menyeluruh."},
+{id:21,bab:2,q:"Fungsi UUD NRI 1945 sebagai hukum dasar...",o:["Pelengkap perda","Sumber hukum tertinggi, dasar semua peraturan","Boleh dilanggar","Pedoman tidak mengikat","Hanya berlaku Orde Baru"],k:1,p:"Hukum dasar = sumber hukum tertinggi."},
+{id:22,bab:2,q:"UUD NRI 1945 sebagai konstitusi. Konsekuensinya...",o:["Semua peraturan di bawahnya tidak boleh bertentangan dengan UUD","Perda boleh abaikan UUD","UUD bisa diubah PP","Hanya berlaku pusat","Tidak bisa jadi dasar pengujian UU"],k:0,p:"Konstitusi = semua peraturan tidak boleh bertentangan."},
+{id:23,bab:2,q:"Setiap warga negara berhak atas pendidikan. Menunjukkan fungsi UUD sebagai...",o:["Alat kontrol saja","Pelindung HAM dan penjamin hak warga negara","Alat kekuasaan","Dokumen sejarah","Aturan keuangan saja"],k:1,p:"Hak pendidikan = pelindung HAM."},
+{id:24,bab:2,q:"Periodisasi konstitusi dimulai dari...",o:["UUD 1945 (1945-1949)","Konstitusi RIS","UUDS 1950","UUD 1945 kembali","Semua benar sesuai urutan"],k:4,p:"Urutan: UUD 1945 ke RIS ke UUDS 1950 ke UUD 1945 kembali."},
+{id:25,bab:2,q:"Dekrit Presiden 5 Juli 1959 berisi...",o:["Bubarkan Konstituante, berlaku kembali UUD 1945, bentuk MPRS dan DPAS","Bubarkan DPR","Hapus Pancasila","Ubah jadi negara serikat","Bentuk Konstituante"],k:0,p:"Dekrit: bubarkan Konstituante, kembali ke UUD 1945."},
+{id:26,bab:2,q:"Perbedaan UUD 1945 sebelum dan setelah amandemen...",o:["Presiden tidak terbatas","Batasi presiden, perkuat HAM, lahir DPD, MK, KY","Pancasila dihapus","Tidak ada perubahan","UUD bukan lagi hukum dasar"],k:1,p:"Amandemen = batasi presiden, perkuat HAM."},
+{id:27,bab:2,q:"Konstitusi RIS berlaku pada masa...",o:["1945-1949","27 Des 1949 - 17 Agt 1950","1950-1959","1959-1966","1999-2002"],k:1,p:"RIS: 1949-1950, paling singkat."},
+{id:28,bab:2,q:"UUDS 1950 menganut sistem...",o:["Presidensial","Parlementer dengan bentuk negara kesatuan","Monarki absolut","Federal","Diktator"],k:1,p:"UUDS 1950 = Kesatuan + Parlementer."},
+{id:29,bab:2,q:"Penyebab gagalnya Konstituante (1956-1959)...",o:["Tidak ada anggota","Debat tidak mencapai kesepakatan tentang dasar negara","Tidak pernah bersidang","Presiden tidak izin","Rakyat menolak"],k:1,p:"Gagal karena debat dasar negara."},
+{id:30,bab:2,q:"Amandemen UUD NRI 1945 dilakukan sebanyak...",o:["1 kali","2 kali","3 kali","4 kali (1999, 2000, 2001, 2002)","5 kali"],k:3,p:"Amandemen 4 kali."},
+{id:31,bab:2,q:"Pasal 1 ayat (2) Kedaulatan di tangan rakyat dan dilaksanakan menurut UUD. Maknanya...",o:["Rakyat tidak punya kedaulatan","Kekuasaan tertinggi di tangan rakyat, dilaksanakan sesuai konstitusi","Presiden berdaulat mutlak","Hanya milik MPR","Rakyat boleh di luar hukum"],k:1,p:"Kedaulatan rakyat, sesuai UUD."},
+{id:32,bab:2,q:"Pada masa UUD 1945 periode pertama, bentuk negara...",o:["Negara serikat","Kesatuan republik presidensial, sempat parlementer karena Maklumat Wapres No. X","Monarki","Federal","Komunis"],k:1,p:"Kesatuan + Presidensial, sempat parlementer."},
+{id:33,bab:2,q:"Konstitusi yang paling singkat...",o:["UUD 1945 pertama","Konstitusi RIS (kurang 1 tahun)","UUDS 1950","UUD setelah amandemen","Piagam Jakarta"],k:1,p:"RIS paling singkat."},
+{id:34,bab:2,q:"Alasan utama Dekrit 5 Juli 1959...",o:["Konstituante berhasil","Konstituante gagal sepakat dan negara tidak stabil, perlu kembali ke UUD 1945","Presiden ingin diktator","Rakyat minta bubarkan UUD","UUDS terlalu sempurna"],k:1,p:"Dekrit karena Konstituante gagal + tidak stabil."},
+{id:35,bab:2,q:"Setelah amandemen, lembaga yang menguji UU terhadap UUD...",o:["DPR","MPR","Mahkamah Konstitusi","Presiden","Komisi Yudisial"],k:2,p:"MK = judicial review."},
+{id:36,bab:2,q:"Pada masa UUDS 1950 kabinet sering jatuh karena...",o:["Presidensial kuat","Parlementer membuat kabinet mudah dijatuhkan parlemen","Presiden terlalu kuat","Tidak ada partai","UUDS tidak atur kabinet"],k:1,p:"Parlementer = kabinet mudah jatuh."},
+{id:37,bab:2,q:"Fungsi UUD sebagai alat kontrol...",o:["Mengontrol penyelenggara negara agar tidak sewenang-wenang","Mengontrol rakyat agar tidak kritis","Membatasi pers","Mengontrol negara lain","Tidak punya fungsi kontrol"],k:0,p:"Alat kontrol = kontrol penyelenggara negara."},
+{id:38,bab:2,q:"Kesatuan Pancasila dengan UUD terlihat pada...",o:["Pancasila di Pembukaan alinea 4, batang tubuh penjabaran nilai Pancasila","Tidak ada hubungan","UUD lebih tinggi","Pancasila hanya hiasan","UUD ganti Pancasila"],k:0,p:"Pancasila di Pembukaan, batang tubuh penjabaran."},
+{id:39,bab:2,q:"Bentuk negara Indonesia berdasarkan UUD...",o:["Negara serikat","Negara kesatuan berbentuk republik (NKRI)","Monarki konstitusional","Federal","Komunis"],k:1,p:"NKRI."},
+{id:40,bab:2,q:"Warga menolak bayar pajak karena tidak pakai fasilitas negara. Sikap itu...",o:["Pengingkaran kewajiban, pajak kewajiban konstitusional Pasal 23A","Pelanggaran hak","Bukan pelanggaran, sukarela","Hak warga","Boleh jika tidak puas"],k:0,p:"Pajak = kewajiban Pasal 23A."},
+{id:41,bab:3,q:"Pelajar bully teman di medsos hingga depresi. Termasuk pelanggaran...",o:["Hak pendidikan saja","HAM: hak hidup, rasa aman, kehormatan","Bukan HAM, hanya bercanda","Kewajiban saja","Lalu lintas"],k:1,p:"Bullying = pelanggaran HAM."},
+{id:42,bab:3,q:"Solusi paling tepat untuk kasus pelanggaran hak...",o:["Biarkan korban mengalah","Pembinaan, mediasi, literasi digital, penegakan hukum UU ITE dan Perlindungan Anak, pendampingan psikologis","Viralkan korban","Keluarkan pelaku tanpa pembinaan","Larang HP selamanya"],k:1,p:"Solusi 3 lapis."},
+{id:43,bab:3,q:"Pancasila sebagai dasar negara artinya...",o:["Hanya simbol","Sumber dari segala sumber hukum, pedoman penyelenggaraan negara","Hanya untuk upacara","Dapat diganti kapan saja","Hanya untuk TNI"],k:1,p:"Dasar negara = sumber hukum."},
+{id:44,bab:3,q:"Perda melarang ibadah salah satu agama. Peraturan itu...",o:["Sah karena otonomi","Bertentangan dengan Pasal 28E dan 29, kebebasan beragama dijamin konstitusi","Boleh jika mayoritas setuju","Tidak bertentangan","Wajib ditaati"],k:1,p:"Kebebasan beragama dijamin Pasal 28E, 29."},
+{id:45,bab:3,q:"Pancasila sebagai pandangan hidup bangsa artinya...",o:["Hanya dibaca saat upacara","Pedoman bersikap, bertindak, mengambil keputusan sehari-hari","Hanya untuk pemerintah","Tidak perlu diamalkan","Hanya mata pelajaran"],k:1,p:"Pandangan hidup = pedoman sehari-hari."},
+{id:46,bab:3,q:"Siswa berprestasi dari keluarga miskin tidak bisa sekolah karena biaya. Belum terwujud...",o:["Sila 5 dan Pasal 31 hak atas pendidikan","Sila 1 saja","Sila 3 saja","Tidak ada kaitan","Sila 4 saja"],k:0,p:"Sila 5 + Pasal 31."},
+{id:47,bab:3,q:"Sikap demokratis bagi pelajar yang paling tepat...",o:["Memaksakan pendapat","Hargai pendapat, sampaikan santun, terima hasil musyawarah, patuhi peraturan","Tidak ikut musyawarah","Golput","Sebar ujaran kebencian"],k:1,p:"Demokratis = hargai, santun, terima musyawarah."},
+{id:48,bab:3,q:"Jika ada UU bertentangan dengan UUD, yang harus dilakukan...",o:["Tetap dilaksanakan","Judicial review ke MK","Diabaikan","Diubah presiden sepihak","Dibatalkan DPR tanpa proses"],k:1,p:"UU vs UUD = judicial review ke MK."},
+{id:49,bab:3,q:"Tantangan globalisasi dapat diatasi dengan...",o:["Menutup diri","Perkuat pendidikan karakter, literasi digital, keteladanan","Ganti Pancasila","Tolak teknologi","Hapus mapel Pancasila"],k:1,p:"Karakter + literasi + keteladanan."},
+{id:50,bab:3,q:"Kesimpulan hubungan Pancasila dan UUD...",o:["Saling terpisah","Pancasila sumber nilai, UUD penjabaran hukum, satu kesatuan tidak terpisahkan","UUD lebih penting","Pancasila bisa diubah amandemen","UUD ganti Pancasila"],k:1,p:"Satu kesatuan tidak terpisahkan."}
+];
+let jml=10,idx=0,soal=[],nama='',kelas='',nilai=0,benar=0,benarBab={1:0,2:0,3:0};
+let jawabanMap={},raguMap={};let HURUF=['A','B','C','D','E'];
+function getJawaban(s){return jawabanMap[s.id]}function isBenar(s){var j=getJawaban(s);return j!==undefined&&j===s.k}
+function hitungSkor(){var b=0;soal.forEach(function(s){if(isBenar(s))b++});benar=b;return Math.round(b/soal.length*1000)}
+function renderMateri(list){list=list||MATERI;document.getElementById('listMateri').innerHTML=list.map(m=>`<div class="materi-card gs-item" onclick="openMateri(${m.id})"><span>${m.bab}</span><b>${m.judul}</b><p>${m.desc}</p></div>`).join('');}renderMateri();
+function cariMateri(){let q=document.getElementById('cariMateri').value.toLowerCase();renderMateri(MATERI.filter(m=>(m.judul+m.desc+m.isi).toLowerCase().includes(q)));var p=document.getElementById('page-materi');gsap.fromTo(p.querySelectorAll('.materi-card'),{y:16,opacity:0},{y:0,opacity:1,stagger:.05,duration:.5,ease:'power3.out',overwrite:true,clearProps:'transform'});}
+function openMateri(id){haptic(15);let m=MATERI.find(x=>x.id===id);document.getElementById('sheetContent').innerHTML=`<span class="pill">${m.bab}</span><h3 style="margin-top:10px">${m.judul}</h3><p class="small" style="margin:8px 0 14px">${m.desc}</p>${m.isi}<button class="btn-white" style="margin-top:6px" onclick="tutupSheet();goPage('kuis')">Coba Kuis</button>`;var sh=document.getElementById('sheet');sh.classList.remove('hidden');gsap.fromTo(sh,{y:'100%'},{y:'0%',duration:.6,ease:'power4.out',overwrite:true});gsap.fromTo('#sheetContent > *',{y:18,opacity:0},{y:0,opacity:1,stagger:.05,duration:.45,delay:.15,ease:'power3.out',overwrite:true,clearProps:'transform'});}
+function tutupSheet(){haptic(10);gsap.to('#sheet',{y:'100%',duration:.4,ease:'power3.in',onComplete:function(){document.getElementById('sheet').classList.add('hidden');gsap.set('#sheet',{clearProps:'transform'});}});}
+let lensTarget=0;
+function moveLensV2(toIndex){
+  var nav=document.getElementById('glassNav'); var lens=document.getElementById('lens');
+  if(toIndex===2){ gsap.to(lens,{opacity:0,scale:.85,duration:.3,ease:'power2.out'}); return; }
+  gsap.to(lens,{opacity:1,duration:.3});
+  var w=nav.clientWidth-12; var one=w/5; var target=toIndex*one;
+  var tl=gsap.timeline({overwrite:true});
+  tl.to(lens,{scaleX:1.28,scaleY:.9,duration:.18,ease:'power2.out'},0)
+    .to(lens,{x:target,scaleX:1.02,scaleY:1.02,duration:.55,ease:'elastic.out(1,0.55)'},0.06)
+    .to(lens,{scaleX:1,scaleY:1,duration:.4,ease:'elastic.out(1,0.45)'},0.55);
+  lensTarget=target;
+  document.querySelectorAll('.nav-cell').forEach(function(cell){
+    var isActive = cell.dataset.page===['beranda','materi','kuis','simpan','profil'][toIndex];
+    gsap.to(cell.querySelector('.ico'),{scale:isActive?1.22:1,duration:.55,ease:'elastic.out(1,0.5)',overwrite:true});
+  });
+}
+function goPage(p){
+  haptic(12);
+  // FIX BUG NUMPUK: mateni kabeh, uripna siji tok - display
+  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('active'); gsap.killTweensOf(el);});
+  var target=document.getElementById('page-'+p); target.classList.add('active'); target.scrollTop=0;
+  var order=['beranda','materi','kuis','simpan','profil']; var i=order.indexOf(p);
+  document.querySelectorAll('.nav-cell').forEach(n=>n.classList.toggle('active',n.dataset.page===p));
+  moveLensV2(i); playPageAnim(target);
+}
+function pilihJumlah(n,el){haptic(10);jml=n;document.querySelectorAll('.pilih button').forEach(b=>b.classList.remove('active'));el.classList.add('active');gsap.fromTo(el,{scale:1.15},{scale:1,duration:.5,ease:'elastic.out(1,0.4)'});document.getElementById('infoJumlah').innerHTML=`<b>${n} soal</b> • Dari ${BANK.length} soal • Nilai maks 1000`;}
+function acak(a){let arr=[...a];for(let i=arr.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
+function showView(id){['kuisSetup','kuisPlay','kuisLoading','result'].forEach(function(v){var el=document.getElementById(v);if(!el)return;if(v===id){el.classList.remove('hidden-view');el.classList.add('show-view');gsap.fromTo(el,{opacity:0,y:12},{opacity:1,y:0,duration:.5,ease:'power3.out',overwrite:true,clearProps:'transform'});}else{el.classList.add('hidden-view');el.classList.remove('show-view');}});}
+function mulaiKuis(){haptic(20);nama=document.getElementById('namaAwal').value.trim()||'tiokuis';kelas=document.getElementById('kelasAwal').value;soal=acak(BANK).slice(0,jml);idx=0;jawabanMap={};raguMap={};benarBab={1:0,2:0,3:0};document.getElementById('namaMain').innerText=nama+' • '+kelas+' • '+jml+' Soal';showView('kuisLoading');setTimeout(function(){showView('kuisPlay');tampilSoal();},900);}
+function batalKuis(){haptic(10);showView('kuisSetup');}
+function labelBab(b){if(b===1)return `<span class="pill">BAB 1 — PANCASILA</span>`;if(b===2)return `<span class="pill">BAB 2 — UUD 1945</span>`;return `<span class="pill">ANALISIS KASUS</span>`;}
+function tampilSoal(){var s=soal[idx];var myJawab=getJawaban(s);var sudah=myJawab!==undefined;document.getElementById('qCount').innerText=`Soal ${idx+1} dari ${soal.length} ${raguMap[s.id]?'• Ragu':''}`;document.getElementById('babLabel').innerHTML=labelBab(s.bab);document.getElementById('qText').innerText=s.q;document.getElementById('score').innerText=hitungSkor();document.getElementById('explainBox').classList.add('hidden');document.getElementById('feedback').innerText='';document.getElementById('debugBox').classList.add('hidden');document.getElementById('btnRagu').innerText=raguMap[s.id]?'Batal Ragu':'Ragu';document.getElementById('btnLanjut').innerText=idx===soal.length-1?'Lihat Hasil':'Lanjut';document.getElementById('opts').innerHTML=s.o.map(function(o,i){var c='';if(sudah){c+=' locked';if(i===s.k)c+=' correct';if(i===myJawab&&myJawab!==s.k)c+=' wrong';if(i===myJawab)c+=' selected';}return `<div class="opt ${c}" onclick="jawabFn(${i})"><b>${HURUF[i]}</b><span>${o}</span></div>`}).join('');if(sudah)showExplain();var done=soal.filter(function(x){return getJawaban(x)!==undefined}).length;document.getElementById('prog').style.width=(done/soal.length*100)+'%';updateNav();gsap.fromTo('#qText',{y:14,opacity:0},{y:0,opacity:1,duration:.45,ease:'power3.out',overwrite:true});gsap.fromTo('#opts .opt',{y:14,opacity:0},{y:0,opacity:1,stagger:.05,duration:.4,ease:'power3.out',overwrite:true,clearProps:'transform'});}
+function showExplain(){var s=soal[idx];var myJawab=getJawaban(s);var bnr=myJawab===s.k;document.getElementById('feedback').innerText=bnr?'Benar':'Salah.';var e=document.getElementById('explainBox');e.classList.remove('hidden');e.innerHTML=`<b style="display:block;margin-bottom:6px">JAWABAN BENAR: ${HURUF[s.k]}. ${s.o[s.k]}</b>${s.p}`;e.style.cssText='padding:13px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.3);border-radius:14px;font-size:13px;line-height:1.7;color:#fff';var d=document.getElementById('debugBox');d.classList.remove('hidden');d.innerHTML=`Jawabanmu: <b>${HURUF[myJawab]}. ${s.o[myJawab]}</b><br>Kunci: <b>${HURUF[s.k]}. ${s.o[s.k]}</b><br>Status: <b>${bnr?'BENAR':'SALAH'}</b>`;if(bnr)haptic(20);else haptic([20,40,20]);gsap.fromTo(e,{y:10,opacity:0},{y:0,opacity:1,duration:.4,ease:'power3.out'});}
+function jawabFn(pilih){var s=soal[idx];if(getJawaban(s)!==undefined)return;jawabanMap[s.id]=Number(pilih);haptic(15);tampilSoal();}
+function tandaiRagu(){haptic(10);var s=soal[idx];if(raguMap[s.id])delete raguMap[s.id];else raguMap[s.id]=true;tampilSoal();}
+function soalSebelumnya(){haptic(10);if(idx>0){idx--;tampilSoal();}}
+function lanjutSoal(){haptic(10);if(idx<soal.length-1){idx++;tampilSoal();}else selesaikan();}
+function bukaNav(){haptic(10);document.getElementById('navBox').classList.toggle('hidden');updateNav();}
+function updateNav(){let g=document.getElementById('navGrid');if(!g)return;g.innerHTML=soal.map(function(s,i){let c='';if(getJawaban(s)!==undefined)c+=' done';if(i===idx)c+=' current';return `<button class="${c}" onclick="loncat(${i})">${i+1}</button>`}).join('');}
+function loncat(i){haptic(10);idx=i;tampilSoal();document.getElementById('navBox').classList.add('hidden');}
+function selesaikan(){haptic(25);var totalSkor=hitungSkor();benarBab={1:0,2:0,3:0};soal.forEach(function(s){if(isBenar(s))benarBab[s.bab]++;});nilai=Math.min(100,Math.round(totalSkor/1000*100));showView('result');document.getElementById('hasilNama').innerText=nama+' • '+kelas+' • '+soal.length+' Soal';document.getElementById('hasilSkor').innerText=`${totalSkor} / 1000 • Nilai ${nilai}`;document.getElementById('hasilPesan').innerText=nilai>=80?'Tuntas.':nilai>=50?'Cukup. Cek bab terendah.':'Belum tuntas. Baca materi lagi.';var raguCount=Object.keys(raguMap).length;document.getElementById('hasilDetail').innerText=`Benar ${benar} dari ${soal.length} • Salah ${soal.length-benar} • Ragu ${raguCount}`;let tb={1:soal.filter(s=>s.bab===1).length,2:soal.filter(s=>s.bab===2).length,3:soal.filter(s=>s.bab===3).length};document.getElementById('hasilPerBab').innerText=`Bab 1: ${benarBab[1]}/${tb[1]} • Bab 2: ${benarBab[2]}/${tb[2]} • Kasus: ${benarBab[3]}/${tb[3]}`;filterReview('all');}
+function filterReview(f){haptic(10);let list=soal.map(function(s,i){return {s:s,i:i}}).filter(function(obj){if(f==='wrong')return !isBenar(obj.s);if(f==='ragu')return raguMap[obj.s.id];return true;});document.getElementById('review').innerHTML=`<b style="font-size:14px">Review — ${f==='all'?'Semua':f==='wrong'?'Hanya Salah':'Ragu'} (${list.length})</b><br>`+list.map(function(obj){var s=obj.s,i=obj.i;var my=getJawaban(s);return `<div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:13px;line-height:1.6">${labelBab(s.bab)} ${raguMap[s.id]?'• Ragu':''}<br><b>${i+1}.</b> ${isBenar(s)?'Benar':'Salah'} — Jawabanmu: ${my===undefined?'Belum dijawab':HURUF[my]+'. '+s.o[my]} • Kunci: ${HURUF[s.k]}. ${s.o[s.k]}<br><span style="opacity:.85">${s.p}</span></div>`}).join('');}
+function kirimWA(){haptic(20);let totalSkor=hitungSkor();let pesan=`Assalamualaikum wr.wb.%0A%0ASaya ${nama} dari kelas ${kelas}.%0A%0ASaya baru selesai Kuis TIOKUIS - Maraipinter (PSAS).%0A%0ANama: ${nama}%0AKelas: ${kelas}%0AJumlah Soal: ${soal.length}%0AHasil: ${totalSkor} / 1000%0ANilai: ${nilai}%0ABenar: ${benar} dari ${soal.length}%0A%0AMohon dicek, terima kasih. Wassalamualaikum wr.wb.`;window.open(`https://wa.me/6285799279433?text=${pesan}`,'_blank');}
+</script>
+</body></html>
